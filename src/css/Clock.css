@@ -1,0 +1,12 @@
+.date {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+
+    span:nth-child(1) {
+        font-size: 2rem;
+        font-family: var(--header-font);
+        font-weight: bold;
+    }
+}
+
