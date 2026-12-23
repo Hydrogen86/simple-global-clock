@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { images } from '../assets/images'
 import { getMonthName, getWeekDayName } from '../utils/formattedDate'
 import { formattedTime } from '../utils/user-time-zone'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -9,6 +10,8 @@ function Clock() {
 
     const [time, setTime] = useState(new Date())
     const [isTwelveHoursFormat, setIsTwelveHoursFormat] = useState(false)
+    const [image, setImage] = useState(images[0].imgBGURL)
+    const [specialImg, setSpecialImg] = useState(images[0].imgURL)
 
     useEffect(() =>{
         const interval = setInterval(() => {
@@ -24,10 +27,15 @@ function Clock() {
     const currentDay = getWeekDayName(date)
 
     return (
-        <div className='clock-container'>
+        <div 
+            className='clock-container' 
+            style={{
+                backgroundImage: `url(${image})`,
+            }}
+        >
 
             <div className="image__container">
-                <h1>Image Container</h1>
+                <img src={specialImg} alt="image" />
             </div>
             
             <div className="clock">
@@ -70,6 +78,27 @@ function Clock() {
                             <label htmlFor="twety-four__hours-format">Military Time Format</label>
                         </div>
                     </div>
+                </div>
+                <div className="country">
+                    <select 
+                        name="country" 
+                        id="country"
+                        onChange={(e) => {
+                            const selectedCountry = images.find(
+                                (item) => item.country === e.target.value
+                            )
+
+                            if (selectedCountry) {
+                                setImage(selectedCountry.imgBGURL)
+                                setSpecialImg(selectedCountry.imgURL)
+                            }
+                        }}
+                    >
+                        <option value="philippines">Select Country</option>
+                        <option value="philippines">Philippines</option>
+                        <option value="japan">Japan</option>
+                        <option value="paris">Paris</option>
+                    </select>
                 </div>
             </div>
         </div>
