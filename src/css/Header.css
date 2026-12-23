@@ -1,0 +1,18 @@
+header {
+    width: 100%;
+    padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+}
+.clock-icon {
+    color: var(--aurora-green);
+}
+.logo-txt {
+    font-family: var(--header-font);
+    font-weight: bold;
+    font-size: 1rem;
+}

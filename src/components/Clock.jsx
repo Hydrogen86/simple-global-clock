@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { getMonthName, getWeekDayName } from '../utils/formattedDate'
 import { formattedTime } from '../utils/user-time-zone'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faGlobe } from '@fortawesome/free-solid-svg-icons'
 import '../css/Clock.css'
 
 function Clock() {
@@ -23,8 +25,16 @@ function Clock() {
 
     return (
         <div className='clock-container'>
-            <h1>Global Clock</h1>
+
+            <div className="image__container">
+                <h1>Image Container</h1>
+            </div>
+            
             <div className="clock">
+
+                <div className="heading">
+                    <h1> <FontAwesomeIcon icon={faGlobe} className='location-icon'/> PHILIPPINES</h1>
+                </div>
                 
                 <div className='date'>
                     <span className='month'>{currentMonth}</span> 
@@ -32,28 +42,34 @@ function Clock() {
                 </div>
 
                 <div className="time">
-                    <h2>
+                    <span className='current-time'>
                         {formattedTime(time, isTwelveHoursFormat)}
-                    </h2>
+                    </span>
 
                     <h3>Time Format</h3>
-                    <input 
-                        type="radio" 
-                        id='twelve__hours-format' 
-                        name='time-format'
-                        checked={isTwelveHoursFormat === true}
-                        onChange={() => setIsTwelveHoursFormat(true)}
-                    />
-                    <label htmlFor="twelve__hours-format">12 hours</label>
 
-                    <input 
-                        type="radio" 
-                        id='twety-four__hours-format' 
-                        name='time-format'
-                        checked={isTwelveHoursFormat === false}
-                        onChange={() => setIsTwelveHoursFormat(false)}
-                    />
-                    <label htmlFor="twety-four__hours-format">24 hours</label>
+                    <div className="input-field__container">
+                        <div className="input-field">
+                            <input 
+                                type="radio" 
+                                id='twelve__hours-format' 
+                                name='time-format'
+                                checked={isTwelveHoursFormat === true}
+                                onChange={() => setIsTwelveHoursFormat(true)}
+                            />
+                            <label htmlFor="twelve__hours-format">AM/PM Time Format</label>
+                        </div>
+                        <div className="input-field">
+                            <input 
+                                type="radio" 
+                                id='twety-four__hours-format' 
+                                name='time-format'
+                                checked={isTwelveHoursFormat === false}
+                                onChange={() => setIsTwelveHoursFormat(false)}
+                            />
+                            <label htmlFor="twety-four__hours-format">Military Time Format</label>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
